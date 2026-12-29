@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zeeno Skills Academy | Learn Skills, Earn Future</title>
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <style>
+        /* =========================================
+       1. ROOT VARIABLES & GLOBAL RESET
+    ========================================= */
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --light-accent: #60a5fa;
+            --whatsapp: #25d366;
+            --bg-light: #f8fafc;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* =========================================
+       2. NAVIGATION HEADER & LOGO
+    ========================================= */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--light-accent);
+        }
+
+        /* =========================================
+       3. REUSABLE BUTTONS
+    ========================================= */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            border-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* =========================================
+       4. HERO SECTION WITH BACKGROUND PHOTO
+    ========================================= */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(30, 58, 138, 0.85)),
+                url('images/hero-bg.jpg') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 5%;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(96, 165, 250, 0.22);
+            color: #93c5fd;
+            padding: 0.4rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 2.2rem;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================
+       5. CONTAINER & SECTION HEADINGS
+    ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.1rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* =========================================
+       6. COURSES GRID & IMAGE CARDS
+    ========================================= */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 1.2rem;
+        }
+
+        .tag {
+            align-self: flex-start;
+            font-size: 0.8rem;
+            background-color: #eff6ff;
+            color: var(--accent);
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+       7. HIGHLIGHTS / WHY US INFOGRAPHIC
+    ========================================= */
+        .highlights-visual {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .highlights-visual img {
+            max-width: 650px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* =========================================
+       8. ADMISSIONS & CONTACT SECTION
+    ========================================= */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .campus-photo {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            font-size: 0.96rem;
+            word-break: break-word;
+        }
+
+        .contact-link {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        #admissionForm {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #admissionForm input,
+        #admissionForm select,
+        #admissionForm textarea {
+            width: 100%;
+            padding: 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            background-color: var(--white);
+            transition: border-color 0.3s ease;
+        }
+
+        #admissionForm input:focus,
+        #admissionForm select:focus,
+        #admissionForm textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* =========================================
+       9. FLOATING WHATSAPP BUTTON & FOOTER
+    ========================================= */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background-color: var(--whatsapp);
+            color: var(--white);
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            z-index: 1000;
+            transition: transform 0.2s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--light-accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+       10. RESPONSIVE MEDIA QUERIES
+    ========================================= */
+        @media (max-width: 900px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 0.9rem;
+                padding: 1rem 4%;
+            }
+
+            .nav-logo {
+                height: 44px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 4.5rem 4%;
+            }
+
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .contact-wrapper {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="#home" class="logo-link">
+            <img src="images/logo-full.png" alt="Zeeno Skill Academy Logo" class="nav-logo" />
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">Why Us</a></li>
+                <li><a href="#enroll">Admissions</a></li>
+            </ul>
+        </nav>
+        <a href="#enroll" class="btn">Enroll Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <span class="badge">Admissions Open — Online &amp; Onsite Classes</span>
+        <h1>Learn In-Demand Skills, Earn Your Future</h1>
+        <p>
+            Bridge the gap between theory and real-world careers with practical training in Web Development, Graphic
+            Designing, Artificial Intelligence, Digital Marketing, Fashion Designing, and Freelancing.
+        </p>
+        <div class="hero-buttons">
+            <a href="#courses" class="btn">Explore Courses</a>
+            <a href="#enroll" class="btn btn-outline">Apply for Admission</a>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="container">
+        <div class="section-title">
+            <h2>Our Professional Short Courses</h2>
+            <p>Industry-focused modules taught by experienced mentors</p>
+        </div>
+
+        <div class="courses-grid">
+            <article class="card">
+                <img src="images/course-web.jpg" alt="Web Development Training" class="card-img" />
+                <div class="card-body">
+                    <h3>Web Development</h3>
+                    <p>Build modern, responsive websites and web applications using HTML, CSS, JavaScript, and industry
+                        frameworks.</p>
+                    <span class="tag">Online &amp; Onsite</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/course-design.jpg" alt="Graphic Designing and UI/UX" class="card-img" />
+                <div class="card-body">
+                    <h3>Graphic Designing &amp; UI/UX</h3>
+                    <p>Master Adobe Photoshop, Illustrator, and Figma to create social media visuals, branding, and app
+                        interfaces.</p>
+                    <span class="tag">Online &amp; Onsite</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/campus-lab.jpg" alt="AI and Cybersecurity Lab" class="card-img" />
+                <div class="card-body">
+                    <h3>Artificial Intelligence &amp; Cybersecurity</h3>
+                    <p>Learn practical AI tools, automation workflows, and foundational cybersecurity practices for
+                        modern businesses.</p>
+                    <span class="tag">Online &amp; Onsite</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/course-marketing.jpg" alt="Digital Marketing and SEO" class="card-img" />
+                <div class="card-body">
+                    <h3>Digital Marketing &amp; SEO</h3>
+                    <p>Run high-converting Meta &amp; Google Ads, manage social media accounts, and rank websites on
+                        search engines.</p>
+                    <span class="tag">Online &amp; Onsite</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/course-ecommerce.jpg" alt="Freelancing and E-Commerce" class="card-img" />
+                <div class="card-body">
+                    <h3>Freelancing &amp; E-Commerce</h3>
+                    <p>Launch your freelance career on Fiverr and Upwork or build and scale profitable e-commerce
+                        stores.</p>
+                    <span class="tag">Online &amp; Onsite</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/course-fashion.jpg" alt="Fashion Designing Studio" class="card-img" />
+                <div class="card-body">
+                    <h3>Fashion Designing</h3>
+                    <p>Learn garment sketching, pattern making, fabric selection, and stitching techniques from industry
+                        designers.</p>
+                    <span class="tag">Online &amp; Onsite</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/course-language.jpg" alt="English and German Languages" class="card-img" />
+                <div class="card-body">
+                    <h3>English &amp; German Languages</h3>
+                    <p>Improve spoken fluency and professional communication for global remote jobs and overseas
+                        opportunities.</p>
+                    <span class="tag">Online &amp; Onsite</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="about" class="container">
+        <div class="section-title">
+            <h2>Why Choose Zeeno Skills Academy</h2>
+            <p>Practical training designed for real-world careers</p>
+        </div>
+        <div class="highlights-visual">
+            <img src="images/why-us-infographic.png"
+                alt="Projects, Flexible Learning, Recognized Certificates, Career Growth" />
+        </div>
+    </section>
+
+    <!-- Enrollment & Contact Section -->
+    <section id="enroll" class="container">
+        <div class="section-title">
+            <h2>Apply for Admission</h2>
+            <p>Fill out the form below or contact us directly on WhatsApp</p>
+        </div>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Campus &amp; Contact Details</h3>
+                <img src="images/campus-lab.jpg" alt="Zeeno Skills Academy Computer Lab" class="campus-photo" />
+                <p><strong>Parent Organization:</strong> Zeeno Global Solution Pvt. Ltd.</p>
+                <p>
+                    <strong>Karachi Locations:</strong><br />
+                    &bull; 12-J, Block 6, PECHS, Shahrah-e-Faisal, Karachi<br />
+                    &bull; Suite # S-52, Defiance Shopping Mall, Korangi Road, Karachi
+                </p>
+                <p>
+                    <strong>Admissions Phone / WhatsApp:</strong><br />
+                    <a href="tel:+923002288231" class="contact-link">0300-2288231</a> |
+                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="contact-link">Chat on
+                        WhatsApp</a>
+                </p>
+                <p>
+                    <strong>Official Emails:</strong><br />
+                    Admissions@Zeenoskillacademy.com<br />
+                    Scholarships@Zeenoskillsacademy.com<br />
+                    HR@Zeenoskillacademy.com<br />
+                    Anjum@zeenogloblesolution.com
+                </p>
+            </div>
+
+            <form id="admissionForm">
+                <input type="text" id="fullName" name="fullName" placeholder="Full Name" required />
+                <input type="tel" id="phone" name="phone" placeholder="WhatsApp / Phone Number" required />
+                <input type="email" id="email" name="email" placeholder="Email Address (Optional)" />
+
+                <select id="course" name="course" required>
+                    <option value="" disabled selected>Select Your Course</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Graphic Designing & UI/UX">Graphic Designing &amp; UI/UX</option>
+                    <option value="Artificial Intelligence & Cybersecurity">Artificial Intelligence &amp; Cybersecurity
+                    </option>
+                    <option value="Digital Marketing & SEO">Digital Marketing &amp; SEO</option>
+                    <option value="Freelancing & E-Commerce">Freelancing &amp; E-Commerce</option>
+                    <option value="Fashion Designing">Fashion Designing</option>
+                    <option value="English / German Language">English / German Language</option>
+                </select>
+
+                <select id="mode" name="mode" required>
+                    <option value="" disabled selected>Preferred Mode</option>
+                    <option value="Onsite (Karachi Campus)">Onsite (Karachi Campus)</option>
+                    <option value="Online Classes">Online Classes</option>
+                </select>
+
+                <textarea id="message" name="message" rows="3" placeholder="Any questions? (Optional)"></textarea>
+                <button type="submit" class="btn">Submit Application via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp">
+        WhatsApp: 0300-2288231
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Zeeno Skills Academy &mdash; A Venture of <a href="https://zeenogloblesolution.com"
+                target="_blank" rel="noopener noreferrer">Zeeno Global Solution</a>. All Rights Reserved.</p>
+    </footer>
+
+    <!-- WhatsApp Form Submission Script -->
+    <script>
+        document.getElementById('admissionForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim() || 'Not provided';
+            const course = document.getElementById('course').value;
+            const mode = document.getElementById('mode').value;
+            const message = document.getElementById('message').value.trim() || 'None';
+
+            const whatsappText =
+                `*New Admission Inquiry - Zeeno Skills Academy*%0A%0A` +
+                `*Name:* ${encodeURIComponent(name)}%0A` +
+                `*Phone:* ${encodeURIComponent(phone)}%0A` +
+                `*Email:* ${encodeURIComponent(email)}%0A` +
+                `*Course:* ${encodeURIComponent(course)}%0A` +
+                `*Mode:* ${encodeURIComponent(mode)}%0A` +
+                `*Questions:* ${encodeURIComponent(message)}`;
+
+            window.open(`https://wa.me{whatsappText}`, '_blank');
+            this.reset();
+        });
+    </script>
+
+</body>
+
+</html>
